@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيانات المجموعة الشمسية</title>
+<style>
+  body { margin: 0; background: #060a18; color: #e8edfa; font: 18px/1.7 "Segoe UI", Tahoma, sans-serif; }
+  header, main { max-width: 1100px; margin: auto; padding: 24px; }
+  h1 { margin: 0; font-size: 34px; } header p { margin: 4px 0 0; color: #a0b0d4; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  article { background: #0d142c; border: 1px solid #2a3866; border-radius: 14px; overflow: hidden; }
+  article img { width: 100%; aspect-ratio: 25/14; object-fit: cover; display: block; }
+  article div { padding: 14px 18px 18px; } h2 { margin: 0; font-size: 26px; }
+  .tag { margin: 0; color: #ffbe6a; } dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 12px 0; font-size: 16px; }
+  dt { color: #96a6cc; } dd { margin: 0; } audio { width: 100%; }
+</style>
+</head>
+<body>
+<header><h1 id="title">بيانات المجموعة الشمسية</h1><p>هذا الموقع يخزّن النصوص والصور والأصوات التي يحمّلها تطبيق Unity.</p></header>
+<main id="list">جارٍ التحميل…</main>
+<script>
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+fetch('planets.json').then(r => r.json()).then(data => {
+  document.getElementById('title').textContent = data.title;
+  const list = document.getElementById('list'); list.textContent = '';
+  for (const b of data.bodies) {
+    const card = el('article'), box = el('div'), img = el('img'), dl = el('dl'), audio = el('audio');
+    img.src = b.image; img.alt = b.name; audio.src = b.audio; audio.controls = true; audio.preload = 'none';
+    for (const f of b.facts) dl.append(el('dt', f.label), el('dd', f.value));
+    box.append(el('h2', b.name), el('p', b.tagline, 'tag'), el('p', b.description), dl, audio);
+    card.append(img, box); list.append(card);
+  }
+}).catch(() => { document.getElementById('list').textContent = 'تعذّر تحميل البيانات.'; });
+</script>
+</body>
+</html>
